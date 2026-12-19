@@ -36,9 +36,9 @@ Roles are exactly: `AGENT`, `MANAGER`, `ADMIN` (`com.vmticket.user.entity.Role`)
 
 Ticket endpoint matrix (preserve unless explicitly changing auth):
 
-- `GET` tickets — any authenticated
-- `POST` tickets — `AGENT`, `MANAGER`, `ADMIN`
-- `PATCH` tickets — `AGENT`, `MANAGER`, `ADMIN`
+- `GET` tickets — `ADMIN`; the ticket’s requester; the assigned agent if that caller’s role is `AGENT`; the assigned manager if that caller’s role is `MANAGER`. Anyone else gets 404 on get-by-id. The list omits tickets they cannot see.
+- `POST` tickets — `AGENT`, `MANAGER`, `ADMIN`. Every creator must set `manager`. An `AGENT` must not set `agent`. A `MANAGER` or `ADMIN` may set `agent`.
+- `PATCH` tickets — `ADMIN`, the assigned agent, or the assigned manager. Anyone else is denied. A completed or cancelled ticket cannot be updated. Only `MANAGER` or `ADMIN` may set the agent or manager, or move the ticket to `COMPLETED` or `REJECTED`.
 - `DELETE` tickets — `ADMIN` (soft-delete)
 
 Category endpoint matrix (preserve unless explicitly changing auth):
@@ -50,12 +50,12 @@ Category endpoint matrix (preserve unless explicitly changing auth):
 
 Comment and attachment endpoint matrix (preserve unless explicitly changing auth):
 
-- View comments and download files — any authenticated user, and only for a ticket that is not soft-deleted
+- View comments and download comment files — same people who can read that ticket, and only when the ticket is not soft-deleted
 - Create comment — the ticket’s assigned agent, the ticket’s assigned manager, or `ADMIN`
 - No comment edit or delete
 - Remove attachment — the uploader, that ticket’s manager, or `ADMIN`
 - Files may be added only when a ticket or a comment is created
-- List and download ticket files — any authenticated user, and only for a ticket that is not soft-deleted
+- List and download ticket files — same people who can read that ticket, and only when the ticket is not soft-deleted
 - Remove a ticket file — the uploader, that ticket’s manager, or `ADMIN`
 
 User endpoint matrix (preserve unless explicitly changing auth):
@@ -67,6 +67,6 @@ User endpoint matrix (preserve unless explicitly changing auth):
 - Deleted users stay referenced by existing work and cannot be newly assigned
 - Tickets and comments must not create users
 
-Non-prod login issues an opaque token for an existing active user. Roles come from `user_roles`. Logout deletes that token. A soft-deleted user's tokens are deleted. Custom config uses `app.security.*` / `app.auth.token-ttl` via `AppSecurityProperties`. Code wins over README if they diverge.
+Login issues an opaque token for an existing active user in every profile, including prod. Roles come from `user_roles`. Logout deletes that token. A soft-deleted user's tokens are deleted. Custom config uses `app.security.*` / `app.auth.token-ttl` via `AppSecurityProperties`. Code wins over README if they diverge.
 
-Auth/role behavior changes require tests (unit and/or existing `@SpringBootTest` API patterns). Detailed auth/roles guidance will be expanded in a later rules pass—do not redesign auth in drive-by changes.
+Auth/role behavior changes require tests (unit and/or existing `@SpringBootTest` API patterns).

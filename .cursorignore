@@ -1,0 +1,11 @@
+target/
+bin/
+out/
+.idea/
+.vscode/
+*.h2.db
+*.mv.db
+*.trace.db
+.env
+.env.*
+*.log

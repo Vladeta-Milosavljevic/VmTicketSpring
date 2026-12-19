@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "hooks": {
+    "beforeShellExecution": [
+      {
+        "command": "powershell -NoProfile -File .cursor/hooks/block-dotenv.ps1",
+        "failClosed": true
+      }
+    ]
+  }
+}

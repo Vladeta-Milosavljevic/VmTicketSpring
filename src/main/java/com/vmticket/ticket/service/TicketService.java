@@ -191,7 +191,8 @@ public class TicketService {
             throw new ObjectOptimisticLockingFailureException(Ticket.class, id);
         }
 
-        // The rejection row keeps the agent from before this patch, even when the patch reassigns them.
+        // The rejection row keeps the agent from before this patch, even when the patch
+        // reassigns them.
         User agentBeforePatch = request.status() == TicketStatus.REJECTED ? ticket.getAgent() : null;
 
         if (request.title() != null) {

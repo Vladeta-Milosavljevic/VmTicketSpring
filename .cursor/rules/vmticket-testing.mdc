@@ -22,10 +22,12 @@ Every behavior change ships with tests that would fail without the change.
 
 ## Verification gate
 
-After implementing or changing code, agents **must**:
+After implementing or changing code, the writing agent **must**:
 
 1. Run the relevant tests (`mvn -q test` or a focused Surefire pattern).
 2. If anything fails, fix the code or tests (do not weaken assertions to “make green”).
 3. Before considering work done, run `mvn verify` when practical and report the result.
 
 Do not commit or declare done with failing tests. Do not skip or disable tests to bypass failures unless explicitly instructed; if blocked, stop and explain.
+
+`user-tester` and `app-verifier` do not fix failures. They report them and stop.

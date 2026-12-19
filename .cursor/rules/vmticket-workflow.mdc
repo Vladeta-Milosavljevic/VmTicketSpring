@@ -3,6 +3,8 @@ description: VmTicketSpring agent workflow and definition of done
 alwaysApply: true
 ---
 
+These steps apply to the agent writing the change. `user-tester` and `app-verifier` report what they find and do not implement or fix.
+
 # Workflow for agents
 
 1. Read the approved plan / existing code near the change.
@@ -12,6 +14,10 @@ alwaysApply: true
 5. Summarize what changed, how it was verified (`mvn test` / `mvn verify`), and any remaining risks or open questions.
 6. Do not refactor unrelated code, reformat whole files, or add docs the user did not ask for.
 7. Do not create git commits or PRs unless the user explicitly asks.
+
+When `mvn verify` has passed, the writing agent hands the change to `app-verifier`. If the web UI changed, it also hands the change to `user-tester` for AGENT, MANAGER, and ADMIN. Those agents report. The writing agent does not edit files during their run.
+
+The definition of done below is the writing agent's finish line. The checker agents report against it and do not change the code to meet it.
 
 # Definition of done
 
