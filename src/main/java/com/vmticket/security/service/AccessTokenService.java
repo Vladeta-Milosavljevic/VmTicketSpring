@@ -1,14 +1,5 @@
 package com.vmticket.security.service;
 
-import com.vmticket.security.AppSecurityProperties;
-import com.vmticket.security.entity.AccessToken;
-import com.vmticket.security.repository.AccessTokenRepository;
-import com.vmticket.user.entity.Role;
-import com.vmticket.user.entity.User;
-import com.vmticket.user.repository.UserRepository;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.security.SecureRandom;
@@ -18,6 +9,17 @@ import java.util.HexFormat;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
+
+import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import com.vmticket.security.AppSecurityProperties;
+import com.vmticket.security.entity.AccessToken;
+import com.vmticket.security.repository.AccessTokenRepository;
+import com.vmticket.user.entity.Role;
+import com.vmticket.user.entity.User;
+import com.vmticket.user.repository.UserRepository;
 
 @Service
 public class AccessTokenService {
@@ -55,8 +57,10 @@ public class AccessTokenService {
     }
 
     /**
-     * Loads the token by the SHA-256 of the presented value and the user's current role.
-     * Expired rows and tokens of a soft-deleted user are removed and do not authenticate.
+     * Loads the token by the SHA-256 of the presented value and the user's current
+     * role.
+     * Expired rows and tokens of a soft-deleted user are removed and do not
+     * authenticate.
      */
     @Transactional
     public Optional<AuthenticatedToken> authenticate(String rawToken) {
@@ -87,6 +91,13 @@ public class AccessTokenService {
         accessTokenRepository.deleteByTokenHash(tokenHash);
     }
 
+    @Transactional
+    public void revokeAllForCurrentToken(String tokenHash) {
+        AccessToken token = accessTokenRepository.findByTokenHash(tokenHash)
+                .orElseThrow(() -> new BadCredentialsException("Authentication required"));
+        accessTokenRepository.deleteByUserId(token.getUser().getId());
+    }
+
     static String sha256Hex(String value) {
         try {
             byte[] hashed = MessageDigest.getInstance("SHA-256")
@@ -98,7 +109,8 @@ public class AccessTokenService {
     }
 
     /**
-     * Raw token is omitted from {@link #toString()} so it is not written to logs by accident.
+     * Raw token is omitted from {@link #toString()} so it is not written to logs by
+     * accident.
      */
     public record IssuedToken(String rawToken, String username, Set<Role> roles) {
         @Override

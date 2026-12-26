@@ -5,8 +5,10 @@ Minimal ticket-management REST API built with **Java 25** and **Spring Boot 4.1.
 ## Prerequisites
 
 - JDK 25+
-- Maven 3.9+ (or use a local Maven install)
+- The included Maven Wrapper, or a local Maven 3.9+
 - Optional: PostgreSQL 16+ for `prod` profile
+
+The Maven Wrapper pins Maven 3.9.16. `mvn` still works when Maven 3.9+ is already installed.
 
 ## Profiles
 
@@ -20,8 +22,16 @@ Schema is owned by **Flyway** (`spring.jpa.hibernate.ddl-auto=validate`).
 
 ## Run (local)
 
+Windows:
+
+```bat
+mvnw.cmd spring-boot:run
+```
+
+Unix:
+
 ```bash
-mvn spring-boot:run
+./mvnw spring-boot:run
 ```
 
 App listens on `http://localhost:8080`.
@@ -148,15 +158,34 @@ export DATABASE_USERNAME=vmticket
 export DATABASE_PASSWORD=secret
 export BOOTSTRAP_ADMIN_PASSWORD='choose-a-password'
 
-mvn spring-boot:run -Dspring-boot.run.profiles=prod
+```
+
+Windows:
+
+```bat
+mvnw.cmd spring-boot:run -Dspring-boot.run.profiles=prod
+```
+
+Unix:
+
+```bash
+./mvnw spring-boot:run -Dspring-boot.run.profiles=prod
 ```
 
 Flyway applies `src/main/resources/db/migration` only. Prod does not load `db/seed`. The first start creates `admin` from `BOOTSTRAP_ADMIN_PASSWORD` (8–72 characters) when that user is absent. A soft-deleted or non-`ADMIN` user named `admin` fails startup. Create further users with `POST /api/v1/users`. Prod Swagger and `/v3/api-docs` require a bearer token. The H2 console stays local-only.
 
 ## Tests
 
+Windows:
+
+```bat
+mvnw.cmd verify
+```
+
+Unix:
+
 ```bash
-mvn verify
+./mvnw verify
 ```
 
 ## API surface (v1)

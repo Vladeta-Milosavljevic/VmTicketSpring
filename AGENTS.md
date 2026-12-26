@@ -4,7 +4,7 @@ Java 25, Maven, Spring Boot 4.1.1. Single module. Package root com.vmticket.
 
 ## Checks
 
-- API: mvn verify from this directory
+- API: mvnw.cmd verify from this directory
 - Web: npm test in the sibling repo ../VmTicketSpringWeb
 
 ## Roles

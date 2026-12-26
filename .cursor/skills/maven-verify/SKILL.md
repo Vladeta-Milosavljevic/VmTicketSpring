@@ -8,8 +8,8 @@ disable-model-invocation: true
 
 Work from the VmTicketSpring directory.
 
-1. Run the tests named in the task. If none are named, run mvn -q test.
-2. If that passes, run mvn verify.
+1. Run the tests named in the task. If none are named, run mvnw.cmd -q test.
+2. If that passes, run mvnw.cmd verify.
 3. Run npm test in the sibling repo ../VmTicketSpringWeb.
 
 Read the failing test name and the assertion message. Do not rerun with skipped tests, and do not edit code to make the run pass.

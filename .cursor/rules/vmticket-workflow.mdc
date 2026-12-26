@@ -11,11 +11,11 @@ These steps apply to the agent writing the change. `user-tester` and `app-verifi
 2. Implement the smallest vertical slice that satisfies the request.
 3. Add or update tests first or alongside the change.
 4. Compile and run tests; fix until green.
-5. Summarize what changed, how it was verified (`mvn test` / `mvn verify`), and any remaining risks or open questions.
+5. Summarize what changed, how it was verified (`mvnw.cmd test` / `mvnw.cmd verify`), and any remaining risks or open questions.
 6. Do not refactor unrelated code, reformat whole files, or add docs the user did not ask for.
 7. Do not create git commits or PRs unless the user explicitly asks.
 
-When `mvn verify` has passed, the writing agent hands the change to `app-verifier`. If the web UI changed, it also hands the change to `user-tester` for AGENT, MANAGER, and ADMIN. Those agents report. The writing agent does not edit files during their run.
+When `mvnw.cmd verify` has passed, the writing agent hands the change to `app-verifier`. If the web UI changed, it also hands the change to `user-tester` for AGENT, MANAGER, and ADMIN. Those agents report. The writing agent does not edit files during their run.
 
 The definition of done below is the writing agent's finish line. The checker agents report against it and do not change the code to meet it.
 
@@ -23,7 +23,7 @@ The definition of done below is the writing agent's finish line. The checker age
 
 - Code compiles on Java 25 with the project’s Maven setup
 - New/changed behavior covered by tests
-- `mvn test` (and ideally `mvn verify`) passes
+- `mvnw.cmd test` (and ideally `mvnw.cmd verify`) passes
 - No secrets introduced; API contracts and Flyway migrations consistent
 - Comments only where needed for clarity of intent
 - Change scoped to the request; unexplained churn avoided
